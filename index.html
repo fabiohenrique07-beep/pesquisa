@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página profissional sobre pesquisa e inovação, explorando o Manual Frascati, características da pesquisa, atores do ecossistema, métricas de impacto e o ciclo iterativo de P&D.">
+    <meta name="keywords" content="pesquisa, inovação, Frascati, P&D, desenvolvimento, pesquisa e desenvolvimento, ecossistema, métricas, ciclo iterativo">
+    <meta name="author" content="Sistema de Geração de Documentos">
+    <title>Pesquisa & Inovação: Desvendando o Processo de P&D</title>
+
+    <style>
+        /*
+         * CSS EMBARCADO - Estilos Globais e Reset
+         *
+         * Esta seção contém todos os estilos CSS para a página.
+         * É otimizada para ser responsiva e manter um design profissional.
+         */
+
+        /* Variáveis CSS para Cores e Tipografia */
+        :root {
+            --cor-primaria: #1e40af; /* Azul forte */
+            --cor-secundaria: #6d28d9; /* Roxo */
+            --cor-destaque: #ea580c; /* Laranja */
+            --cor-sucesso: #16a34a; /* Verde */
+            --cor-texto-principal: #333;
+            --cor-texto-secundario: #555;
+            --cor-fundo-claro: #f9fafb;
+            --cor-fundo-escuro: #1f2937;
+            --cor-borda: #e5e7eb;
+            --cor-card-fundo: #ffffff;
+
+            --font-principal: 'Inter', sans-serif;
+            --font-secundaria: 'Segoe UI', sans-serif;
+
+            --espacamento-secao: 80px;
+            --espacamento-secao-mobile: 40px;
+        }
+
+        /* Import de fontes (para exemplo, em um ambiente real usar link rel="stylesheet") */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        /* Reset Básico */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-principal);
+            line-height: 1.6;
+            color: var(--cor-texto-principal);
+            background-color: var(--cor-fundo-claro);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Container centralizado */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Títulos */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-secundaria);
+            color: var(--cor-texto-principal);
+            margin-bottom: 0.8em;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 2.8em; }
+        h2 { font-size: 2.2em; }
+        h3 { font-size: 1.8em; }
+        h4 { font-size: 1.4em; }
+
+        p {
+            margin-bottom: 1em;
+        }
+
+        a {
+            color: var(--cor-primaria);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        /* Botões */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: none;
+        }
+
+        .btn-primario {
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+
+        .btn-primario:hover {
+            background-color: var(--cor-secundaria);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn-secundario {
+            background-color: transparent;
+            color: var(--cor-primaria);
+            border: 2px solid var(--cor-primaria);
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--cor-primaria);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /*
+         * HEADER E NAVEGAÇÃO
+         */
+        .header {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            font-family: var(--font-secundaria);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 35px; /* Ajuste o tamanho do logo conforme necessário */
+            margin-right: 10px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-list li {
+            margin-left: 30px;
+        }
+
+        .nav-list a {
+            color: var(--cor-texto-principal);
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-list a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--cor-primaria);
+            transition: width 0.3s ease;
+        }
+
+        .nav-list a:hover::after,
+        .nav-list a.active::after {
+            width: 100%;
+        }
+
+        /* Hamburger Menu (Mobile) */
+        .hamburger-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            background-color: transparent;
+            width: 40px;
+            height: 40px;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .hamburger-menu span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: var(--cor-texto-principal);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* Animação do hamburger */
+        .hamburger-menu.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .hamburger-menu.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-menu.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /*
+         * SEÇÃO HERO
+         */
+        .hero {
+            background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" opacity="0.1"><circle cx="25" cy="25" r="15" fill="white"/><circle cx="75" cy="75" r="10" fill="white"/><circle cx="10" cy="90" r="8" fill="white"/><circle cx="90" cy="10" r="12" fill="white"/></svg>') repeat;
+            background-size: 50px;
+            opacity: 0.1;
+            animation: background-pattern 20s linear infinite;
+        }
+
+        @keyframes background-pattern {
+            from { background-position: 0 0; }
+            to { background-position: 100% 100%; }
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            opacity: 0.9;
+        }
+
+        .hero .btn-group .btn {
+            margin: 0 10px;
+        }
+
+        /*
+         * SEÇÕES GERAIS
+         */
+        .section {
+            padding: var(--espacamento-secao) 0;
+            text-align: center;
+        }
+
+        .section:nth-of-type(even) {
+            background-color: var(--cor-fundo-claro);
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            color: var(--cor-primaria);
+            font-weight: 700;
+        }
+
+        .section-description {
+            max-width: 800px;
+            margin: 0 auto 50px auto;
+            font-size: 1.1em;
+            color: var(--cor-texto-secundario);
+        }
+
+        /*
+         * CARDS (Usados em "O que é Pesquisa" e "Atores do Ecossistema")
+         */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background-color: var(--cor-card-fundo);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--cor-primaria);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-top-color: var(--cor-secundaria);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: var(--cor-primaria);
+        }
+
+        .card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--cor-texto-principal);
+        }
+
+        .card p {
+            font-size: 0.95em;
+            color: var(--cor-texto-secundario);
+        }
+
+        /*
+         * FLUXO FRASCATI
+         */
+        .frascati-flow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+            gap: 20px;
+            position: relative;
+            padding-bottom: 50px; /* Espaço para linhas */
+        }
+
+        .flow-node {
+            background-color: var(--cor-card-fundo);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            font-weight: 600;
+            color: var(--cor-texto-principal);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 2px solid var(--cor-primaria);
+        }
+
+        .flow-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+            border-color: var(--cor-secundaria);
+        }
+
+        .flow-node.decision {
+            background-color: var(--cor-destaque);
+            color: white;
+            border-color: var(--cor-destaque);
+        }
+        .flow-node.decision:hover {
+            border-color: var(--cor-secundaria);
+        }
+
+        .flow-node.output {
+            background-color: var(--cor-sucesso);
+            color: white;
+            border-color: var(--cor-sucesso);
+        }
+        .flow-node.output:hover {
+            border-color: var(--cor-secundaria);
+        }
+
+        .flow-line {
+            width: 2px;
+            background-color: var(--cor-borda);
+            position: absolute;
+            z-index: 1;
+        }
+
+        /* Estilo para as linhas de conexão (simplificado para um fluxo vertical) */
+        .flow-connector {
+            width: 2px;
+            height: 30px;
+            background-color: var(--cor-borda);
+            margin: -5px 0; /* Para sobrepor um pouco e parecer contínuo */
+        }
+
+        .flow-branch {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            gap: 50px;
+            margin-top: 20px;
+        }
+
+        .flow-branch .flow-node {
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .frascati-accordions {
+            margin-top: 50px;
+            text-align: left;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .frascati-accordion details {
+            background-color: var(--cor-card-fundo);
+            border: 1px solid var(--cor-borda);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .frascati-accordion details[open] {
+            border-color: var(--cor-primaria);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .frascati-accordion summary {
+            font-weight: 600;
+            padding: 15px 20px;
+            cursor: pointer;
+            list-style: none; /* Remove a seta padrão */
+            position: relative;
+            color: var(--cor-texto-principal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .frascati-accordion summary::after {
+            content: '+';
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .frascati-accordion details[open] summary::after {
+            content: '−';
+            transform: rotate(180deg);
+        }
+
+        .frascati-accordion-content {
+            padding: 0 20px 15px 20px;
+            font-size: 0.95em;
+            color: var(--cor-texto-secundario);
+        }
+        .frascati-accordion-content ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        .frascati-accordion-content li {
+            margin-bottom: 5px;
+        }
+
+
+        /*
+         * MÉTRICAS DE IMPACTO
+         */
+        .metricas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .metrica-item {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            padding: 25px;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            border-left: 4px solid var(--cor-secundaria);
+        }
+
+        .metrica-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            border-left-color: var(--cor-primaria);
+        }
+
+        .metrica-icon {
+            font-size: 2em;
+            color: var(--cor-secundaria);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .metrica-content h4 {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+            color: var(--cor-texto-principal);
+        }
+
+        .metrica-content p {
+            font-size: 0.9em;
+            color: var(--cor-texto-secundario);
+        }
+
+        /*
+         * CICLO ITERATIVO
+         */
+        .ciclo-iterativo {
+            background-color: var(--cor-fundo-claro);
+            padding: var(--espacamento-secao) 0;
+            text-align: center;
+        }
+
+        .ciclo-visual {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 60px auto 0;
+            border-radius: 50%;
+            border: 4px dashed var(--cor-borda);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: rotate-border 20s linear infinite;
+        }
+
+        @keyframes rotate-border {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ciclo-center-text {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--cor-primaria);
+            z-index: 2;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 0.8; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+
+        .ciclo-step {
+            position: absolute;
+            width: 120px;
+            height: 50px;
+            background-color: white;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            color: var(--cor-texto-principal);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 2px solid var(--cor-secundaria);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ciclo-step:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .ciclo-step-1 { top: -25px; left: 50%; transform: translateX(-50%); }
+        .ciclo-step-2 { top: 50%; right: -60px; transform: translateY(-50%); }
+        .ciclo-step-3 { bottom: -25px; left: 50%; transform: translateX(-50%); }
+        .ciclo-step-4 { top: 50%; left: -60px; transform: translateY(-50%); }
+
+        /* Setas indicando fluxo */
+        .ciclo-arrow {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            z-index: 1;
+        }
+
+        .arrow-1-2 {
+            top: 25px; right: 25px;
+            border-width: 0 10px 10px 10px;
+            border-color: transparent transparent var(--cor-secundaria) transparent;
+            transform: rotate(45deg);
+        }
+        .arrow-2-3 {
+            bottom: 25px; right: 25px;
+            border-width: 0 10px 10px 10px;
+            border-color: transparent transparent var(--cor-secundaria) transparent;
+            transform: rotate(135deg);
+        }
+        .arrow-3-4 {
+            bottom: 25px; left: 25px;
+            border-width: 0 10px 10px 10px;
+            border-color: transparent transparent var(--cor-secundaria) transparent;
+            transform: rotate(-135deg);
+        }
+        .arrow-4-1 {
+            top: 25px; left: 25px;
+            border-width: 0 10px 10px 10px;
+            border-color: transparent transparent var(--cor-secundaria) transparent;
+            transform: rotate(-45deg);
+        }
+
+
+        /*
+         * CTA SECTION
+         */
+        .cta-section {
+            background: linear-gradient(90deg, var(--cor-secundaria), var(--cor-primaria));
+            color: white;
+            padding: var(--espacamento-secao) 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            opacity: 0.9;
+        }
+
+        .cta-section .btn {
+            background-color: white;
+            color: var(--cor-primaria);
+            margin: 0 10px;
+        }
+
+        .cta-section .btn:hover {
+            background-color: var(--cor-destaque);
+            color: white;
+        }
+
+        /*
+         * FOOTER
+         */
+        .footer {
+            background-color: var(--cor-fundo-escuro);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .footer-nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav-list a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav-list a:hover {
+            color: white;
+        }
+
+        .footer-info p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /*
+         * Animações (com Intersection Observer)
+         */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card.fade-in, .metrica-item.fade-in, .flow-node.fade-in {
+            transition-delay: var(--delay, 0s); /* Para escalonar animações */
+        }
+
+
+        /*
+         * MEDIA QUERIES para Responsividade
+         */
+        @media (max-width: 992px) {
+            .nav-list {
+                display: none; /* Esconde a navegação principal */
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Ajuste conforme a altura do header */
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+                padding: 20px 0;
+                text-align: center;
+                border-top: 1px solid var(--cor-borda);
+            }
+
+            .nav-list.open {
+                display: flex;
+            }
+
+            .nav-list li {
+                margin: 10px 0;
+            }
+
+            .hamburger-menu {
+                display: flex; /* Mostra o menu hamburger */
+            }
+
+            .hero h1 {
+                font-size: 2.8em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section h2 {
+                font-size: 1.8em;
+            }
+
+            .card-grid, .metricas-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .flow-branch {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .flow-branch .flow-node {
+                max-width: 100%; /* Ocupa a largura total */
+            }
+
+            .ciclo-visual {
+                width: 250px;
+                height: 250px;
+            }
+            .ciclo-step {
+                width: 100px;
+                height: 45px;
+                font-size: 0.85em;
+            }
+            .ciclo-step-1 { top: -20px; }
+            .ciclo-step-2 { top: 50%; right: -50px; }
+            .ciclo-step-3 { bottom: -20px; }
+            .ciclo-step-4 { top: 50%; left: -50px; }
+
+            .btn-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .btn-group .btn {
+                margin: 0;
+                width: 80%; /* Para botões ficarem empilhados */
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            h2 { font-size: 1.9em; }
+            h3 { font-size: 1.5em; }
+            h4 { font-size: 1.2em; }
+
+            .hero {
+                padding: 80px 0;
+            }
+            .hero h1 {
+                font-size: 2.2em;
+            }
+            .hero p {
+                font-size: 1em;
+            }
+
+            .section {
+                padding: var(--espacamento-secao-mobile) 0;
+            }
+
+            .section-description {
+                margin-bottom: 30px;
+                font-size: 1em;
+            }
+
+            .card {
+                padding: 25px;
+            }
+            .card h3 {
+                font-size: 1.3em;
+            }
+            .card p {
+                font-size: 0.9em;
+            }
+
+            .frascati-flow-diagram {
+                gap: 15px;
+            }
+            .flow-node {
+                padding: 12px 20px;
+                font-size: 0.9em;
+            }
+
+            .metrica-item {
+                padding: 20px;
+            }
+            .metrica-content h4 {
+                font-size: 1.1em;
+            }
+            .metrica-content p {
+                font-size: 0.85em;
+            }
+
+            .cta-section h2 {
+                font-size: 1.8em;
+            }
+            .cta-section p {
+                font-size: 1em;
+            }
+
+            .footer-nav-list {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.6em; }
+            .hero h1 {
+                font-size: 1.8em;
+            }
+            .hero p {
+                font-size: 0.9em;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            .btn-group .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+     * HEADER
+     * Contém o logo e a navegação principal do site.
+     * Inclui um menu hamburger para dispositivos móveis.
+     -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo" aria-label="Página Inicial">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTUwLjk5OTkgMjEuMDMzN0M1Ny41ODkgMjUuNjU0NCA2MCAzMy41NzgxIDYwIDQwLjAwMDFDNjAgNDYuNDIxNyA1Ny41ODkgNTQuMzQ1OCA1MC45OTk5IDU4Ljk2NjNDNDUuMjI1NyA2My4xOTQxIDM3LjY1MDcgNjQgMzIgNjRDMTkuOTk1MSA2NCAxMCA1NC4wODc1IDQgNDEuNjQwNUMtMi4wMDQ5MSAyOS4yODY3IDIuNTgxNzkgMTguNTMxNiAxMy45NTgyIDEwLjEzMzVDMjUuNjQ2MSAxLjQzOTk0IDQyLjM3MzQgMS40Mzk5NCA1NCA0LjAwMDFMNTAuOTk5OSAyMS4wMzM3WiIgZmlsbD0idXJsKCNwYWludDBfcmFkczFfNDM0XzIzOSkiLz4KPHBhdGggZD0iTTQyLjMzMzQgMTYuOTk4OEMzMi42ODcyIDEyLjQwODkgMTkuMDQxMyAxMS42NzM4IDguMDAwMDQgMjAuMDAwMUMtMy43NjQ1IDI5LjQ0NjcgMi44MzgxIDQ0Ljk1MyAyMC41NTY1IDUwLjcyOTRDNDEuMzE0NSA1Ni41OTM2IDYwIDQ2LjAwMDEgNjAgMzIuOTk5MUM2MCAyMi41NjQ3IDUwLjQ3MTcgMTYuOTk4OCA0Mi4zMzM0IDE2Ljk5ODhaIiBmaWxsPSJ1cmwoI3BhaW50MV9yYWRzMV80MzRfMjM5KSIvPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJwYWludDBfcmFkczFfNDM0XzIzOSIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgxNS44MjUzIDE3LjYzMjcpIHJvdGF0ZSg1NC40NjQzKSBzY2FsZSg2MC45OTczIDYyLjMzODcpIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0VBNTgwQyIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTRFQUYiLz4KPC9yYWRpYWxHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJwYWludDFfcmFkczFfNDM0XzIzOSIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgxMy4xNzgyIDIwLjYxNzcpIHJvdGF0ZSgxMzAuNzI4KSBzY2FsZSg2OS4zOTk0IDc2LjY4ODcpIj4KPHN0b3Agc3RvcC1jb2xvcj0iIzY0N0RBMCIvPgo8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxRTQwQUYiLz4KPC9yYWRpYWxHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K">
+                Pesquisa & Inovação
+            </a>
+            <nav class="nav" aria-label="Navegação Principal">
+                <button class="hamburger-menu" aria-label="Abrir menu de navegação">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-list">
+                    <li><a href="#o-que-e-pesquisa">O que é Pesquisa?</a></li>
+                    <li><a href="#fluxo-frascati">Fluxo Frascati</a></li>
+                    <li><a href="#atores-ecossistema">Atores do Ecossistema</a></li>
+                    <li><a href="#medindo-impacto">Medindo o Impacto</a></li>
+                    <li><a href="#ciclo-iterativo">Ciclo Iterativo</a></li>
+                    <li><a href="#contato" class="btn btn-primario">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!--
+         * SEÇÃO HERO
+         * Seção de destaque inicial com título impactante e chamadas para ação.
+         -->
+        <section id="hero" class="hero">
+            <div class="container fade-in">
+                <h1>Desvendando o Mundo da Pesquisa e Inovação</h1>
+                <p>Explore os fundamentos, metodologias e o impacto transformador da Pesquisa e Desenvolvimento (P&D) no avanço do conhecimento e da sociedade, baseados nos princípios do Manual Frascati.</p>
+                <div class="btn-group">
+                    <a href="#fluxo-frascati" class="btn btn-primario">Explorar o Fluxo Frascati</a>
+                    <a href="#contato" class="btn btn-secundario">Fale Conosco</a>
+                </div>
+            </div>
+        </section>
+
+        <!--
+         * O QUE É PESQUISA?
+         * Detalha as características fundamentais da atividade de pesquisa.
+         -->
+        <section id="o-que-e-pesquisa" class="section">
+            <div class="container">
+                <h2 class="fade-in">O que Define a Atividade de Pesquisa?</h2>
+                <p class="section-description fade-in" style="--delay: 0.1s;">A pesquisa é uma busca sistemática e criativa para aumentar o estoque de conhecimento, incluindo o conhecimento do homem, da cultura e da sociedade, e o uso deste conhecimento para conceber novas aplicações. No Manual Frascati, ela é categorizada por características essenciais.</p>
+
+                <div class="card-grid">
+                    <div class="card fade-in" style="--delay: 0.2s;">
+                        <span class="card-icon" aria-hidden="true">💡</span>
+                        <h3>Criatividade</h3>
+                        <p>A pesquisa deve ser criativa, introduzindo novas ideias, conceitos, métodos ou conhecimentos. Ela não pode ser meramente rotineira ou trivial.</p>
+                    </div>
+                    <div class="card fade-in" style="--delay: 0.3s;">
+                        <span class="card-icon" aria-hidden="true">📊</span>
+                        <h3>Sistematização</h3>
+                        <p>É uma atividade planejada e organizada, utilizando métodos científicos ou técnicos, e não uma atividade aleatória ou não estruturada.</p>
+                    </div>
+                    <div class="card fade-in" style="--delay: 0.4s;">
+                        <span class="card-icon" aria-hidden="true">🎯</span>
+                        <h3>Intencionalidade</h3>
+                        <p>A pesquisa é realizada com a intenção de gerar novos conhecimentos ou desenvolver novas aplicações, e não apenas para fins comerciais diretos ou de rotina.</p>
+                    </div>
+                    <div class="card fade-in" style="--delay: 0.5s;">
+                        <span class="card-icon" aria-hidden="true">❓</span>
+                        <h3>Aceitação de Incerteza</h3>
+                        <p>O resultado da pesquisa não é totalmente previsível ou certo. Há um elemento de incerteza em relação ao que será descoberto ou alcançado.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+         * FLUXO FRASCATI
+         * Representação visual do fluxo de P&D conforme o Manual Frascati, com detalhes expansíveis.
+         -->
+        <section id="fluxo-frascati" class="section">
+            <div class="container">
+                <h2 class="fade-in">O Fluxo da P&D: Entendendo o Manual Frascati</h2>
+                <p class="section-description fade-in" style="--delay: 0.1s;">O Manual Frascati estabelece as categorias de pesquisa e desenvolvimento experimental. Navegue pelo fluxo para compreender as distinções e as saídas esperadas de cada tipo de atividade.</p>
+
+                <div class="frascati-flow-diagram">
+                    <div class="flow-node fade-in" data-node="inicio" style="--delay: 0.2s;" tabindex="0" role="button" aria-expanded="false" aria-controls="accordion-inicio">Início: Atividade de P&D?</div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node decision fade-in" data-node="objetivo-pratico" style="--delay: 0.4s;" tabindex="0" role="button" aria-expanded="false" aria-controls="accordion-objetivo-pratico">Há objetivo prático definido?</div>
+                    <div class="flow-connector"></div>
+
+                    <div class="flow-branch">
+                        <div class="flow-node fade-in" data-node="pesquisa-basica" style="--delay: 0.6s;" tabindex="0" role="button" aria-expanded="false" aria-controls="accordion-pesquisa-basica">NÃO: Pesquisa Básica</div>
+                        <div class="flow-node fade-in" data-node="pesquisa-aplicada" style="--delay: 0.6s;" tabindex="0" role="button" aria-expanded="false" aria-controls="accordion-pesquisa-aplicada">SIM: Pesquisa Aplicada</div>
+                    </div>
+                    <div class="flow-connector"></div>
+
+                    <div class="flow-node fade-in" data-node="desenvolvimento-experimental" style="--delay: 0.8s;" tabindex="0" role="button" aria-expanded="false" aria-controls="accordion-desenvolvimento-experimental">Integração: Desenvolvimento Experimental</div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node output fade-in" data-node="conhecimento-validado" style="--delay: 1.0s;" tabindex="0" role="button" aria-expanded="false" aria-controls="accordion-conhecimento-validado">Saída: Conhecimento Validado / Protótipo / Serviço</div>
+                </div>
+
+                <div class="frascati-accordions">
+                    <!-- Accordions para cada nó do fluxo -->
+                    <details id="accordion-inicio" class="frascati-accordion fade-in" style="--delay: 0.2s;">
+                        <summary>Início: Atividade de P&D?</summary>
+                        <div class="frascati-accordion-content">
+                            <p>Toda atividade de P&D começa com uma investigação ou estudo que busca gerar novos conhecimentos ou aprimorar os existentes. É o ponto de partida para a inovação.</p>
+                            <ul>
+                                <li><strong>Questão Principal:</strong> Estamos buscando algo novo ou aprimorando algo existente de forma criativa e sistemática?</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details id="accordion-objetivo-pratico" class="frascati-accordion fade-in" style="--delay: 0.4s;">
+                        <summary>Decisão: Há objetivo prático definido?</summary>
+                        <div class="frascati-accordion-content">
+                            <p>Esta é a pergunta chave que distingue a Pesquisa Básica da Pesquisa Aplicada. Um objetivo prático significa que o conhecimento buscado visa resolver um problema específico ou produzir um benefício tangível.</p>
+                            <ul>
+                                <li><strong>SIM:</strong> Leva à Pesquisa Aplicada.</li>
+                                <li><strong>NÃO:</strong> Leva à Pesquisa Básica.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details id="accordion-pesquisa-basica" class="frascati-accordion fade-in" style="--delay: 0.6s;">
+                        <summary>Pesquisa Básica</summary>
+                        <div class="frascati-accordion-content">
+                            <p>Realizada para adquirir novos conhecimentos sobre os fundamentos de fenômenos e fatos observáveis, sem uma aplicação prática específica em vista. É dividida em:</p>
+                            <ul>
+                                <li><strong>Pura:</strong> Sem qualquer consideração de aplicação.</li>
+                                <li><strong>Orientada:</strong> Em uma área de interesse geral, com a expectativa de que possa ter um uso futuro.</li>
+                            </ul>
+                            <p><strong>Saída Esperada:</strong> Novas teorias, modelos, observações ou explicações fundamentais.</p>
+                        </div>
+                    </details>
+
+                    <details id="accordion-pesquisa-aplicada" class="frascati-accordion fade-in" style="--delay: 0.6s;">
+                        <summary>Pesquisa Aplicada</summary>
+                        <div class="frascati-accordion-content">
+                            <p>Também visa adquirir novos conhecimentos, mas direcionada principalmente a um objetivo prático ou comercial específico. Busca transformar o conhecimento básico em soluções tangíveis.</p>
+                            <ul>
+                                <li><strong>Foco:</strong> Resolver problemas práticos, desenvolver novas tecnologias ou melhorar produtos/processos existentes.</li>
+                            </ul>
+                            <p><strong>Saída Esperada:</strong> Formulação de novas ideias para produtos, processos ou serviços; validação de conceitos.</p>
+                        </div>
+                    </details>
+
+                    <details id="accordion-desenvolvimento-experimental" class="frascati-accordion fade-in" style="--delay: 0.8s;">
+                        <summary>Desenvolvimento Experimental</summary>
+                        <div class="frascati-accordion-content">
+                            <p>Consiste em trabalhos sistemáticos, baseados em conhecimentos existentes da pesquisa e experiência prática, dirigidos à produção de novos materiais, produtos ou dispositivos; à instalação de novos processos, sistemas e serviços; ou à melhoria substancial dos já produzidos ou instalados.</p>
+                            <ul>
+                                <li><strong>Atividades:</strong> Criação de protótipos, plantas-piloto, testes de novos materiais e métodos.</li>
+                            </ul>
+                            <p><strong>Saída Esperada:</strong> Protótipos funcionais, produtos melhorados, novos processos ou serviços prontos para comercialização.</p>
+                        </div>
+                    </details>
+
+                    <details id="accordion-conhecimento-validado" class="frascati-accordion fade-in" style="--delay: 1.0s;">
+                        <summary>Saída: Conhecimento Validado / Protótipo / Serviço</summary>
+                        <div class="frascati-accordion-content">
+                            <p>O resultado final do ciclo de P&D, que pode ser um novo conhecimento que expande a compreensão humana, um protótipo físico de um produto, um processo otimizado, ou um novo serviço pronto para implementação.</p>
+                            <ul>
+                                <li><strong>Impacto:</strong> Base para inovação e avanço em diversas áreas.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!--
+         * ATORES DO ECOSSISTEMA
+         * Descreve os principais agentes envolvidos no ecossistema de P&D e inovação.
+         -->
+        <section id="atores-ecossistema" class="section">
+            <div class="container">
+                <h2 class="fade-in">Atores Chave do Ecossistema de P&D</h2>
+                <p class="section-description fade-in" style="--delay: 0.1s;">A inovação e o desenvolvimento não são feitos isoladamente. Um ecossistema vibrante conta com a colaboração e o papel distintos de diversos atores.</p>
+
+                <div class="card-grid">
+                    <div class="card fade-in" style="--delay: 0.2s;">
+                        <span class="card-icon" aria-hidden="true">🎓</span>
+                        <h3>Universidades & Instituições de Pesquisa</h3>
+                        <p>Fontes primárias de pesquisa básica e aplicada, formam talentos e geram conhecimento fundamental que alimenta todo o ciclo de inovação.</p>
+                    </div>
+                    <div class="card fade-in" style="--delay: 0.3s;">
+                        <span class="card-icon" aria-hidden="true">🏢</span>
+                        <h3>Empresas & Startups</h3>
+                        <p>Focam no desenvolvimento experimental, transformando descobertas científicas em produtos e serviços comercializáveis, impulsionando a economia.</p>
+                    </div>
+                    <div class="card fade-in" style="--delay: 0.4s;">
+                        <span class="card-icon" aria-hidden="true">🏛️</span>
+                        <h3>Governo & Órgãos de Fomento</h3>
+                        <p>Estabelecem políticas, regulamentações, fornecem financiamento e infraestrutura para apoiar a P&D em todas as suas fases, desde a básica até a aplicada.</p>
+                    </div>
+                    <div class="card fade-in" style="--delay: 0.5s;">
+                        <span class="card-icon" aria-hidden="true">🤝</span>
+                        <h3>Sociedade Civil & Comunidades</h3>
+                        <p>Participam na identificação de problemas, validação de soluções e são os beneficiários finais das inovações, fechando o ciclo de impacto social.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+         * MEDINDO O IMPACTO
+         * Métricas importantes para avaliar a performance e o impacto da P&D.
+         -->
+        <section id="medindo-impacto" class="section">
+            <div class="container">
+                <h2 class="fade-in">Medindo o Impacto da Pesquisa e Inovação</h2>
+                <p class="section-description fade-in" style="--delay: 0.1s;">Avaliar a P&D é crucial para entender seu retorno e direcionar futuros investimentos. Diversas métricas são utilizadas para quantificar o impacto em diferentes níveis.</p>
+
+                <div class="metricas-grid">
+                    <div class="metrica-item fade-in" style="--delay: 0.2s;">
+                        <span class="metrica-icon" aria-hidden="true">📝</span>
+                        <div class="metrica-content">
+                            <h4>Publicações Científicas</h4>
+                            <p>Número de artigos em periódicos indexados e conferências. Indicador de produção de conhecimento.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.3s;">
+                        <span class="metrica-icon" aria-hidden="true">💡</span>
+                        <div class="metrica-content">
+                            <h4>Patentes Concedidas</h4>
+                            <p>Registro de invenções, mostrando a capacidade de gerar inovações protegíveis e valor comercial.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.4s;">
+                        <span class="metrica-icon" aria-hidden="true">💰</span>
+                        <div class="metrica-content">
+                            <h4>Investimento em P&D</h4>
+                            <p>Montante de recursos financeiros dedicados à pesquisa e desenvolvimento. Indicador de esforço.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.5s;">
+                        <span class="metrica-icon" aria-hidden="true">📊</span>
+                        <div class="metrica-content">
+                            <h4>Citações</h4>
+                            <p>Frequência com que um trabalho é referenciado, medindo sua influência e reconhecimento na comunidade científica.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.6s;">
+                        <span class="metrica-icon" aria-hidden="true">🚀</span>
+                        <div class="metrica-content">
+                            <h4>Spin-offs & Startups</h4>
+                            <p>Criação de novas empresas a partir de projetos de pesquisa, gerando valor econômico direto.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.7s;">
+                        <span class="metrica-icon" aria-hidden="true">📈</span>
+                        <div class="metrica-content">
+                            <h4>Impacto Econômico</h4>
+                            <p>Aumento de receita, produtividade ou criação de novos mercados decorrentes das inovações.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.8s;">
+                        <span class="metrica-icon" aria-hidden="true">👨‍🔬</span>
+                        <div class="metrica-content">
+                            <h4>Formação de RH</h4>
+                            <p>Número de mestres, doutores e pesquisadores formados, indicando o desenvolvimento de capital humano.</p>
+                        </div>
+                    </div>
+                    <div class="metrica-item fade-in" style="--delay: 0.9s;">
+                        <span class="metrica-icon" aria-hidden="true">🌍</span>
+                        <div class="metrica-content">
+                            <h4>Impacto Social/Ambiental</h4>
+                            <p>Melhorias na qualidade de vida, saúde, educação ou sustentabilidade resultantes da pesquisa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+         * CICLO ITERATIVO
+         * Seção explicando a natureza não-linear e cíclica da P&D.
+         -->
+        <section id="ciclo-iterativo" class="ciclo-iterativo">
+            <div class="container">
+                <h2 class="fade-in">O Ciclo Iterativo da P&D: Uma Jornada Contínua</h2>
+                <p class="section-description fade-in" style="--delay: 0.1s;">A Pesquisa e Desenvolvimento não é um processo linear, mas um ciclo dinâmico e iterativo. Descobertas podem levar a novas perguntas, e falhas podem abrir portas para abordagens inesperadas.</p>
+
+                <div class="ciclo-visual fade-in" style="--delay: 0.3s;">
+                    <span class="ciclo-center-text">Inovação Contínua</span>
+                    <div class="ciclo-step ciclo-step-1">Ideação & Descoberta</div>
+                    <div class="ciclo-step ciclo-step-2">Desenvolvimento & Teste</div>
+                    <div class="ciclo-step ciclo-step-3">Implementação & Avaliação</div>
+                    <div class="ciclo-step ciclo-step-4">Refinamento & Novas Questões</div>
+
+                    <div class="ciclo-arrow arrow-1-2"></div>
+                    <div class="ciclo-arrow arrow-2-3"></div>
+                    <div class="ciclo-arrow arrow-3-4"></div>
+                    <div class="ciclo-arrow arrow-4-1"></div>
+                </div>
+            </div>
+        </section>
+
+        <!--
+         * CTA SECTION (Call to Action)
+         * Última chamada para engajamento ou contato.
+         -->
+        <section id="contato" class="cta-section">
+            <div class="container fade-in">
+                <h2>Pronto para Impulsionar sua P&D?</h2>
+                <p>Nossa equipe está pronta para auxiliar sua organização a navegar pelos desafios e oportunidades do mundo da pesquisa e inovação. Entre em contato e vamos construir o futuro juntos.</p>
+                <div class="btn-group">
+                    <a href="mailto:contato@exemplo.com" class="btn">Envie um E-mail</a>
+                    <a href="tel:+5511999999999" class="btn">Ligue Agora</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--
+     * FOOTER
+     * Informações de rodapé e links secundários.
+     -->
+    <footer class="footer">
+        <div class="container">
+            <nav class="footer-nav" aria-label="Navegação do Rodapé">
+                <ul class="footer-nav-list">
+                    <li><a href="#o-que-e-pesquisa">O que é Pesquisa?</a></li>
+                    <li><a href="#fluxo-frascati">Fluxo Frascati</a></li>
+                    <li><a href="#atores-ecossistema">Atores</a></li>
+                    <li><a href="#medindo-impacto">Métricas</a></li>
+                    <li><a href="#ciclo-iterativo">Ciclo</a></li>
+                    <li><a href="#">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </nav>
+            <div class="footer-info">
+                <p>&copy; 2023 Pesquisa & Inovação. Todos os direitos reservados.</p>
+                <p>Desenvolvido com paixão para o avanço do conhecimento.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * JAVASCRIPT EMBARCADO - Funcionalidades Interativas
+         *
+         * Esta seção contém o código JavaScript para adicionar interatividade à página,
+         * incluindo menu responsivo, smooth scroll, animações ao scroll e interação com o diagrama.
+         */
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. Menu Hamburger (Mobile) ---
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const navList = document.querySelector('.nav-list');
+
+            if (hamburgerMenu && navList) {
+                hamburgerMenu.addEventListener('click', () => {
+                    navList.classList.toggle('open');
+                    hamburgerMenu.classList.toggle('open');
+                    hamburgerMenu.setAttribute('aria-expanded', navList.classList.contains('open'));
+                });
+
+                // Fecha o menu ao clicar em um item (apenas em mobile)
+                navList.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 992) { // breakpoint mobile
+                            navList.classList.remove('open');
+                            hamburgerMenu.classList.remove('open');
+                            hamburgerMenu.setAttribute('aria-expanded', 'false');
+                        }
+                    });
+                });
+            }
+
+
+            // --- 2. Smooth Scroll para Links Internos ---
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Calcula o deslocamento para considerar o header fixo
+                        const headerOffset = document.querySelector('.header').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+
+            // --- 3. Animações ao Scroll (Intersection Observer) ---
+            const animateOnScrollElements = document.querySelectorAll('.fade-in');
+
+            const observerOptions = {
+                root: null, // viewport como root
+                rootMargin: '0px',
+                threshold: 0.1 // 10% do elemento visível
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target); // Deixa de observar após animar
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+            animateOnScrollElements.forEach(el => {
+                observer.observe(el);
+            });
+
+
+            // --- 4. Interatividade do Fluxo Frascati (Cliques nos Nós abrem Accordions) ---
+            const flowNodes = document.querySelectorAll('.flow-node[data-node]');
+
+            flowNodes.forEach(node => {
+                node.addEventListener('click', () => {
+                    const targetAccordionId = `accordion-${node.dataset.node}`;
+                    const targetAccordion = document.getElementById(targetAccordionId);
+
+                    if (targetAccordion) {
+                        const isOpen = targetAccordion.hasAttribute('open');
+                        
+                        // Fecha todos os outros accordions (opcional, mas melhora a UX)
+                        document.querySelectorAll('.frascati-accordion').forEach(acc => {
+                            if (acc !== targetAccordion && acc.hasAttribute('open')) {
+                                acc.removeAttribute('open');
+                                acc.querySelector('summary').setAttribute('aria-expanded', 'false');
+                            }
+                        });
+
+                        // Abre ou fecha o accordion clicado
+                        if (isOpen) {
+                            targetAccordion.removeAttribute('open');
+                            node.setAttribute('aria-expanded', 'false');
+                        } else {
+                            targetAccordion.setAttribute('open', '');
+                            node.setAttribute('aria-expanded', 'true');
+                            // Scroll para o accordion aberto para melhor visibilidade
+                            targetAccordion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                });
+
+                // Adiciona suporte a Enter/Espaço para acessibilidade
+                node.addEventListener('keydown', (e) => {
+                        e.preventDefault(); // Evita scroll da página no caso de 'Space'
+                        node.click();
+                    }
+                });
+            });
+
+
+            // --- 5. Acessibilidade para Accordions ---
+            // Certifica-se de que os summaries têm aria-expanded
+            document.querySelectorAll('.frascati-accordion summary').forEach(summary => {
+                const details = summary.parentNode;
+                summary.setAttribute('aria-expanded', details.hasAttribute('open'));
+                summary.setAttribute('role', 'button');
+                summary.setAttribute('tabindex', '0'); // Torna o summary focalizável
+
+                details.addEventListener('toggle', () => {
+                    summary.setAttribute('aria-expanded', details.hasAttribute('open'));
+                });
+
+                // Adiciona navegação por teclado (Enter/Espaço)
+                summary.addEventListener('keydown', (e) => {
+                        e.preventDefault();
+                        summary.click(); // Simula o clique para acionar o toggle nativo do <details>
+                    }
+                });
+            });
+
+            // --- 6. Atribuição de 'aria-label' aos botões para melhor acessibilidade (exemplo) ---
+            document.querySelectorAll('.btn-group .btn').forEach(button => {
+                if (!button.hasAttribute('aria-label')) {
+                    const text = button.textContent.trim();
+                    button.setAttribute('aria-label', text);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
